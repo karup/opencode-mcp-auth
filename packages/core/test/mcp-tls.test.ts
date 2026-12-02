@@ -5,9 +5,10 @@ import path from "node:path"
 import type { PeerCertificate } from "node:tls"
 import { Buffer } from "node:buffer"
 import { describe, expect, test } from "bun:test"
-import { Cause, Effect, Exit } from "effect"
+import { Cause, Effect, Exit, Result } from "effect"
 import { ConfigMCP } from "@opencode/schema/config/mcp"
 import { McpClient } from "@opencode/core/mcp/client"
+import { McpTarget } from "@opencode/core/mcp/target"
 import { McpTls } from "@opencode/core/mcp/tls"
 import { hostEnvironmentLayer } from "./fixture/environment"
 import { CERT, CERT_APPLIANCE, KEY, KEY_APPLIANCE, startTlsMcpServer, TLS_FIXTURE_DIR } from "./fixture/tls-server"
@@ -347,7 +348,11 @@ const FINGERPRINT_APPLIANCE = createHash("sha256")
   .digest("hex")
 
 const connect = (name: string, config: ConfigMCP.Remote) =>
-  McpClient.connect({ server: name, config, directory: import.meta.dir }).pipe(Effect.provide(hostEnvironmentLayer))
+  McpClient.connect({
+    server: name,
+    target: Result.getOrThrow(McpTarget.remote(name, config)),
+    directory: import.meta.dir,
+  }).pipe(Effect.provide(hostEnvironmentLayer))
 
 // The connection lives only as long as use; closing the scope tears the transport down.
 const withConnection = <A, E>(

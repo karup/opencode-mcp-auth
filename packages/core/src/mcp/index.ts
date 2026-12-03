@@ -1014,7 +1014,7 @@ export const layer = (options?: Options) =>
             failed: (report) =>
               Effect.gen(function* () {
                 // Certificate verification failures get the trust hint; everything else keeps its message.
-                const failure =
+                const failure: McpConnection.Failure =
                   report.status === "failed"
                     ? { status: "failed", error: yield* explainFailure(entry.config, report.error) }
                     : report

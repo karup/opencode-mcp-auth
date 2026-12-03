@@ -18,6 +18,7 @@ import { Integration } from "@opencode/core/integration"
 import { Flag } from "@opencode/core/flag"
 import { Location } from "@opencode/core/location"
 import { Project } from "@opencode/core/project"
+import { KV } from "@opencode/core/kv"
 import { Mcp } from "@opencode/core/mcp/index"
 import { McpPool } from "@opencode/core/mcp/pool"
 import { McpTls } from "@opencode/core/mcp/tls"
@@ -48,7 +49,7 @@ function freePort(): Promise<number> {
   })
 }
 
-const storeLayer = LayerNode.compile(LayerNode.group([McpTrustedHost.node, Database.node]))
+const storeLayer = LayerNode.compile(LayerNode.group([McpTrustedHost.node, KV.node, Database.node]))
 
 const seedProject = Effect.fnUntraced(function* (id: Project.ID = Project.ID.global) {
   const db = (yield* Database.Service).db
@@ -111,7 +112,6 @@ function trustMcpLayer(url: string) {
             key: unusedIntegration,
             external: unusedIntegration,
             activate: unusedIntegration,
-            update: unusedIntegration,
             remove: unusedIntegration,
             status: unusedIntegration,
           },
@@ -134,6 +134,7 @@ function trustMcpLayer(url: string) {
             throw new Error("unused pool service")
           },
           endpointLoads: KeyedMutex.makeUnsafe<string>(),
+          maintenance: Effect.void,
         }),
         hostEnvironmentLayer,
       ),

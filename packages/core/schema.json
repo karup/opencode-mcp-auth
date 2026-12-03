@@ -1,8 +1,8 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "id": "044af2a4-a53c-402a-83dc-b89f809ba434",
-  "prevIds": ["673cad98-ac24-479b-a1b2-49e5eedcc54a", "ac9f2868-e371-4a58-be76-42ce00b06cb5"],
+  "id": "4f29c277-ba55-4c4e-9637-d2ed22c65b7f",
+  "prevIds": ["044af2a4-a53c-402a-83dc-b89f809ba434", "5a81eade-f8b4-4702-8730-c0b0dc7196c7"],
   "ddl": [
     {
       "name": "mcp_trusted_host",
@@ -619,6 +619,16 @@
       "default": null,
       "generated": null,
       "name": "session_id",
+      "entityType": "columns",
+      "table": "blob_v2"
+    },
+    {
+      "type": "text",
+      "notNull": true,
+      "autoincrement": false,
+      "default": null,
+      "generated": null,
+      "name": "hash",
       "entityType": "columns",
       "table": "blob_v2"
     },
@@ -1619,6 +1629,16 @@
       "default": null,
       "generated": null,
       "name": "delivery",
+      "entityType": "columns",
+      "table": "session_inbox"
+    },
+    {
+      "type": "integer",
+      "notNull": true,
+      "autoincrement": false,
+      "default": "false",
+      "generated": null,
+      "name": "wake_on_restart",
       "entityType": "columns",
       "table": "session_inbox"
     },
@@ -2687,6 +2707,20 @@
       "name": "automation_active_idx",
       "entityType": "indexes",
       "table": "automation"
+    },
+    {
+      "columns": [
+        {
+          "value": "hash",
+          "isExpression": false
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "origin": "manual",
+      "name": "blob_v2_hash_idx",
+      "entityType": "indexes",
+      "table": "blob_v2"
     },
     {
       "columns": [
